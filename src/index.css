@@ -1,0 +1,507 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #050816;
+  color: white;
+  overflow-x: hidden;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 40px;
+
+  background:
+    radial-gradient(circle at top left,
+      rgba(59,130,246,0.12),
+      transparent 25%),
+
+    radial-gradient(circle at bottom right,
+      rgba(168,85,247,0.12),
+      transparent 25%),
+
+    #050816;
+}
+
+/* HEADER */
+
+header {
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #60a5fa,
+    #a78bfa
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header p {
+  color: #94a3b8;
+  font-size: 18px;
+}
+
+/* STATS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  margin-bottom: 35px;
+}
+
+.stat-card {
+  background: rgba(15,23,42,0.75);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(14px);
+
+  border-radius: 22px;
+
+  padding: 28px;
+
+  transition: 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(96,165,250,0.4);
+}
+
+.stat-card h3 {
+  color: #94a3b8;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.stat-card p {
+  font-size: 38px;
+  font-weight: bold;
+}
+
+/* TOP LAYOUT */
+
+.top-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+
+  margin-bottom: 30px;
+}
+
+/* GLASS CARD */
+
+.glass-card {
+  background: rgba(15,23,42,0.75);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(15px);
+
+  border-radius: 22px;
+
+  padding: 28px;
+}
+
+.glass-card h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+/* INPUTS */
+
+input,
+select {
+  width: 100%;
+
+  padding: 15px;
+
+  margin-bottom: 16px;
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  background: rgba(30,41,59,0.8);
+
+  color: white;
+
+  font-size: 15px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+
+  border-color: #60a5fa;
+}
+
+/* CHECKBOX */
+
+.vip-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 18px;
+
+  color: #cbd5e1;
+}
+
+/* BUTTON */
+
+button {
+  width: 100%;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #7c3aed
+  );
+
+  color: white;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+
+  opacity: 0.92;
+}
+
+/* MESSAGE */
+
+.message-box {
+  background: rgba(37,99,235,0.18);
+
+  border: 1px solid rgba(96,165,250,0.35);
+
+  padding: 18px;
+
+  border-radius: 16px;
+
+  margin-bottom: 30px;
+
+  color: #dbeafe;
+}
+
+/* ROAD */
+
+.road {
+  background: linear-gradient(
+    90deg,
+    #111827,
+    #1e293b
+  );
+
+  border-radius: 18px;
+
+  padding: 20px;
+
+  text-align: center;
+
+  margin-bottom: 25px;
+
+  color: #cbd5e1;
+
+  letter-spacing: 3px;
+
+  font-weight: 600;
+
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* PARKING GRID */
+
+.parking-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 24px;
+}
+
+/* SLOT */
+
+.parking-slot {
+  min-height: 250px;
+
+  border-radius: 22px;
+
+  padding: 20px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15,23,42,0.96),
+      rgba(2,6,23,0.96)
+    );
+
+  border: 2px solid #22c55e;
+
+  transition: 0.35s;
+}
+
+.parking-slot:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.parking-slot::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 10px;
+
+  border: 2px dashed rgba(255,255,255,0.07);
+
+  border-radius: 16px;
+}
+
+/* OCCUPIED SLOT */
+
+.occupied {
+  border-color: #ef4444 !important;
+
+  box-shadow: 0 0 25px rgba(239,68,68,0.25);
+}
+
+/* SLOT HEADER */
+
+.slot-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.slot-header span:first-child {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.slot-header span:last-child {
+  background: rgba(255,255,255,0.08);
+
+  padding: 7px 10px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+}
+
+/* CAR */
+
+.slot-car {
+  height: 110px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 58px;
+
+  position: relative;
+
+  z-index: 2;
+
+  animation: floatCar 2s ease-in-out infinite;
+}
+
+@keyframes floatCar {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* SLOT INFO */
+
+.slot-info {
+  position: relative;
+  z-index: 2;
+}
+
+.slot-info p {
+  margin-bottom: 8px;
+
+  color: #cbd5e1;
+
+  font-size: 15px;
+}
+
+/* RELEASE BUTTON */
+
+.release-btn {
+  margin-top: 16px;
+
+  width: 100%;
+
+  padding: 13px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #ef4444,
+    #dc2626
+  );
+
+  color: white;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.release-btn:hover {
+  opacity: 0.92;
+}
+
+/* REASONING */
+
+.reasoning-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reason-step {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  background: rgba(255,255,255,0.05);
+
+  padding: 14px;
+
+  border-radius: 14px;
+}
+
+.reason-step span {
+  color: #60a5fa;
+
+  font-size: 18px;
+
+  font-weight: bold;
+}
+
+.reason-step p {
+  color: #e2e8f0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+  .parking-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 850px) {
+
+  .top-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .parking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 36px;
+  }
+
+  .app {
+    padding: 20px;
+  }
+}
+/* CHARGING POINT */
+
+.charging-station {
+
+  position: absolute;
+
+  top: 62px;
+
+  right: 18px;
+
+  background: rgba(34,197,94,0.12);
+
+  border: 1px solid rgba(34,197,94,0.35);
+
+  color: #4ade80;
+
+  padding: 8px 12px;
+
+  border-radius: 12px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  z-index: 2;
+
+  box-shadow:
+    0 0 15px rgba(34,197,94,0.15);
+}
